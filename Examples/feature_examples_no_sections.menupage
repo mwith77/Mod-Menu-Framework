@@ -1,0 +1,108 @@
+// FEATURE EXAMPLES, the page without sections: its settings file,
+// feature_examples_no_sections.ini, has no [section] lines, only key = value lines, and no block
+// on this page names a Section. It goes with feature_examples.menupage and needs the Mod Menu
+// Framework v1.3.0 or later, which reads comments.
+//
+// In a file without sections every name stands for the one key of that name in the file: a block
+// with no Section reads and writes its key among the file's own lines. A name in a calculation,
+// ControlVisibility among them, is looked for among every control of the file, and then in the file
+// itself. A name in a ControlDependency is looked for among the controls only, so a
+// ControlDependency that names a key no control keeps locks its control. A key the file lacks is
+// added after its last line.
+
+DefineMenuPage: [NO SECTIONS EXAMPLE]
+ConfigurationFile: [feature_examples_no_sections.ini]
+Content:	{
+				// A Heading, its title drawn as written.
+				{	ItemType: [Heading]
+					HeadingTitle: [A File Without Sections]
+				}
+				// A Toggle with no Section: its key, masterSwitch, is read and written among the file's own lines.
+				{	ItemType: [Control]
+					ControlTitle: [Master Switch]
+					SettingName: [masterSwitch]
+					ControlType: [Toggle]
+					ToggleDisabledValue: ["OFF" = 0]
+					ToggleEnabledValue: ["ON" = 1]
+					DefaultValue: [1]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											Turn it OFF to lock <b>Strength</b>. Kept as masterSwitch in a settings file with no sections.
+										]
+				}
+				// A condition naming a key without a section, on a block with no Section: masterSwitch is found
+				// among every control of the file.
+				{	ItemType: [Control]
+					ControlTitle: [Strength]
+					SettingName: [strength]
+					ControlType: [Slider]
+					SliderMinValue: [0]
+					SliderMaxValue: [10]
+					SliderStepSize: [1]
+					DefaultValue: [5]
+					PresetControlID: [featureexamplesnosectionsstrength]
+					PresetValue: [(1, 2), (2, 5), (3, 9)]
+					MarkAsModified: [True]
+					ControlDependency: [masterSwitch = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Master Switch</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											A number from 0 to 10, kept as strength.
+										]
+				}
+				// A Selector with no Section, keeping a word in the key mode.
+				{	ItemType: [Control]
+					ControlTitle: [Mode]
+					SettingName: [mode]
+					ControlType: [Selector]
+					SelectorValues: ["Gentle" = gentle, "Strong" = strong]
+					DefaultValue: [gentle]
+					PresetControlID: [featureexamplesnosectionsstrength]
+					PresetValue: [(1, gentle), (2, gentle), (3, strong)]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											Keeps gentle or strong in mode.
+										]
+				}
+				// A line between the controls and their presets.
+				{	ItemType: [Separator]
+				}
+				// A Preset of two controls kept with no section, Strength and Mode, which name it in PresetControlID.
+				// No control gives it a number 0, so its DefaultValue says by number which preset counts as its
+				// default: 2, Normal, which sets both settings to their defaults.
+				{	ItemType: [Control]
+					ControlTitle: [Strength Presets]
+					ControlType: [Preset]
+					PresetID: [featureexamplesnosectionsstrength]
+					PresetNames: ["Light", "Normal", "Heavy"]
+					PresetCustomText: [Custom]
+					DefaultValue: [2]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											Sets <b>Strength</b> and <b>Mode</b> together: <b>Light</b> 2 and gentle, <b>Normal</b> 5 and gentle, <b>Heavy</b> 9 and strong. <b>Normal</b> holds both defaults and is this preset's default, so the bullet point shows while any other option is shown.
+										]
+				}
+				// A line between the presets and the last example.
+				{	ItemType: [Separator]
+				}
+				// SliderMaxValue as a calculation that reads a key no control keeps: fileMaximum is read from the
+				// settings file itself.
+				{	ItemType: [Control]
+					ControlTitle: [Limited Count]
+					SettingName: [countLimit]
+					ControlType: [Slider]
+					SliderMinValue: [0]
+					SliderMaxValue: [fileMaximum]
+					SliderStepSize: [1]
+					DefaultValue: [4]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											CONCAT("A number from 0 to ", fileMaximum, ". The top of the range is the key fileMaximum, which the settings file holds and no control reads: change it in the file, and the range follows the next time the page is opened.")
+										]
+				}
+			}

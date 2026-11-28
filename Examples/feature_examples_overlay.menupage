@@ -1,0 +1,100 @@
+// FEATURE EXAMPLES, the overlay page: a page that opens as an overlay. It goes with
+// feature_examples.menupage and needs the Mod Menu Framework v1.3.0 or later, which reads comments,
+// overlays and PageType.
+
+DefineMenuPage: [OVERLAY EXAMPLE]
+// PageType: [Overlay] makes the page's button on the MOD CONFIGURATION list open it as an overlay:
+// centred on the screen, as the game's Accessibility page is, with no heading and no description
+// pane, while the list stays drawn, dimmed, beneath it. Its rows are narrower than on a full page,
+// so their titles are kept short.
+//
+// A PageLink opens a page the way its own PageType says, so FEATURE EXAMPLES has one button that
+// opens this page full-screen, with its heading and its descriptions, and one that opens it as an
+// overlay. A page opened both ways is built in both layouts.
+PageType: [Overlay]
+// This page keeps its settings in the same file as FEATURE EXAMPLES, in a section of its own,
+// [overlay].
+ConfigurationFile: [feature_examples.ini]
+Content:	{
+				// A Heading on an overlay: as the first row it is drawn without the space above it.
+				{	ItemType: [Heading]
+					HeadingTitle: [Overlay Page]
+				}
+				// A Toggle, written as on any page. On the overlay its description is not shown, as an overlay has
+				// no description pane.
+				{	ItemType: [Control]
+					ControlTitle: [Overlay Toggle]
+					Section: [overlay]
+					SettingName: [overlayToggle]
+					ControlType: [Toggle]
+					ToggleDisabledValue: ["OFF" = 0]
+					ToggleEnabledValue: ["ON" = 1]
+					DefaultValue: [0]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											A toggle on the overlay page. This description shows only when the page is opened full-screen.
+										]
+				}
+				// A Slider, written as on any page.
+				{	ItemType: [Control]
+					ControlTitle: [Overlay Slider]
+					Section: [overlay]
+					SettingName: [overlaySlider]
+					ControlType: [Slider]
+					SliderMinValue: [0]
+					SliderMaxValue: [10]
+					SliderStepSize: [1]
+					DefaultValue: [5]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											A slider on the overlay page.
+										]
+				}
+				// A Separator, drawn on an overlay as on any page.
+				{	ItemType: [Separator]
+				}
+				// Blocks on two pages may name one setting: this Toggle keeps exampleToggle in [basics] of the
+				// same settings file, as Example Toggle on FEATURE EXAMPLES does, with the same DefaultValue.
+				{	ItemType: [Control]
+					ControlTitle: [Example Toggle]
+					Section: [basics]
+					SettingName: [exampleToggle]
+					ControlType: [Toggle]
+					ToggleDisabledValue: ["OFF" = 0]
+					ToggleEnabledValue: ["ON" = 1]
+					DefaultValue: [1]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											The same setting as <b>Example Toggle</b> on FEATURE EXAMPLES: change it here and the other shows the change.
+										]
+				}
+				// PageType: [Overlay] on a Submenu opens its page as an overlay over the page its button is on.
+				// An overlay never opens over another overlay, so while this page is shown as an overlay MORE
+				// opens its page full-screen, with its heading and descriptions, whatever its PageType says.
+				// Opened full-screen, from Overlay Page, Full Screen on FEATURE EXAMPLES, this page opens MORE as
+				// an overlay. Back returns to this page either way.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MORE]
+					PageType: [Overlay]
+					Content:	{
+									// A Toggle on the submenu's page.
+									{	ItemType: [Control]
+										ControlTitle: [Inside the Submenu]
+										Section: [overlay]
+										SettingName: [overlayMore]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																A toggle on a page opened from the overlay, which opened it full-screen: an overlay never opens over another overlay. Back returns to the overlay.
+															]
+									}
+								}
+				}
+			}

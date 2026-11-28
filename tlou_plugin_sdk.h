@@ -13,57 +13,40 @@
 extern "C" {
 #endif
 
-/*
-    Only functions and one opaque handle cross the boundary between the loader
-    and a plugin.
 
-    A plugin exports:
 
-        int  Init(LoaderHandle loader);          required
-        int  SupportsGame(LoaderHandle loader);  optional, absent means yes
-        const char* PluginName(void);            optional
-        const char* PluginVersion(void);         optional
-        const char* PluginAuthor(void);          optional
 
-    Only Init is declared here. Define the optional ones in the plugin as
 
-        extern "C" TLOU_PLUGIN_EXPORT const char* PluginName(void) { ... }
 
-    Define TLOU_PLUGIN before including this header to get the export macro.
 
-    Call loaderBind from Init or SupportsGame before using any loader wrapper
-    below, once in each translation unit that uses a wrapper.
 
-    Strings returned by the loader stay valid for the life of the process.
-*/
+
+
+
+
+
 
 typedef struct LoaderHandle_ *LoaderHandle;
 
-/*
-    A hook callback is handed an opaque pointer to the registers as they were
-    at the hook site, and reads one with loaderHookRegister. A number below is
-    never reused for another register.
-*/
 typedef void (*LoaderHookCallback)(void *registers, void *user);
 
-#define LOADER_REG_RAX  0
-#define LOADER_REG_RCX  1
-#define LOADER_REG_RDX  2
-#define LOADER_REG_RBX  3
-#define LOADER_REG_RBP  4
-#define LOADER_REG_RSI  5
-#define LOADER_REG_RDI  6
-#define LOADER_REG_R8   7
-#define LOADER_REG_R9   8
-#define LOADER_REG_R10  9
-#define LOADER_REG_R11  10
-#define LOADER_REG_R12  11
-#define LOADER_REG_R13  12
-#define LOADER_REG_R14  13
-#define LOADER_REG_R15  14
-#define LOADER_REG_COUNT 15
+#define LOADER_REGISTER_RAX  0
+#define LOADER_REGISTER_RCX  1
+#define LOADER_REGISTER_RDX  2
+#define LOADER_REGISTER_RBX  3
+#define LOADER_REGISTER_RBP  4
+#define LOADER_REGISTER_RSI  5
+#define LOADER_REGISTER_RDI  6
+#define LOADER_REGISTER_R8   7
+#define LOADER_REGISTER_R9   8
+#define LOADER_REGISTER_R10  9
+#define LOADER_REGISTER_R11  10
+#define LOADER_REGISTER_R12  11
+#define LOADER_REGISTER_R13  12
+#define LOADER_REGISTER_R14  13
+#define LOADER_REGISTER_R15  14
+#define LOADER_REGISTER_COUNT 15
 
-/* Windows only. __declspec(dllexport) is understood by MSVC, gcc and clang. */
 #ifdef TLOU_PLUGIN
 #define TLOU_PLUGIN_EXPORT __declspec(dllexport)
 #else
@@ -72,9 +55,6 @@ typedef void (*LoaderHookCallback)(void *registers, void *user);
 
 TLOU_PLUGIN_EXPORT int Init(LoaderHandle loader);
 
-/* ------------------------------------------------------------------------ */
-/* Plugin side only. The loader must include this header without
-   TLOU_PLUGIN. */
 #ifdef TLOU_PLUGIN
 
 static LoaderHandle global_loaderHandle = 0;
@@ -105,9 +85,12 @@ static uint64_t (*global_loaderHookTrampolineFn)(LoaderHandle, const char*) = 0;
 static uint64_t (*global_loaderFindFunctionFn)(LoaderHandle, const char*, const char*) = 0;
 static int      (*global_loaderDescribeFaultFn)(LoaderHandle, void*, const char*, const char*) = 0;
 static void     (*global_loaderReportBadArgumentFn)(LoaderHandle, const char*, const char*, const char*, const char*, unsigned int) = 0;
+static int      (*global_loaderOriginalBytesFn)(LoaderHandle, const void*, size_t, void*) = 0;
+static int      (*global_loaderPluginStartedFn)(LoaderHandle, const char*) = 0;
+static uint32_t (*global_loaderLiveEditsServedFn)(LoaderHandle) = 0;
+static const char* (*global_loaderLastLiveEditFn)(LoaderHandle) = 0;
+static int      (*global_loaderSetVersionTextPartFn)(LoaderHandle, const char*) = 0;
 
-/* The handle is the loader's own module. Plugin code must treat it as
-   opaque. */
 #define TLOU_PLUGIN_BIND(slot, type, exportName)                     \
     slot = (type)(void*)GetProcAddress(m, exportName);               \
     if (slot) ++resolved;
@@ -174,6 +157,16 @@ static inline int loaderBind(LoaderHandle loader)
     TLOU_PLUGIN_BIND(global_loaderReportBadArgumentFn,
         void (*)(LoaderHandle, const char*, const char*, const char*, const char*, unsigned int),
         "LoaderReportBadArgument")
+    TLOU_PLUGIN_BIND(global_loaderOriginalBytesFn,
+        int (*)(LoaderHandle, const void*, size_t, void*), "LoaderOriginalBytes")
+    TLOU_PLUGIN_BIND(global_loaderPluginStartedFn,
+        int (*)(LoaderHandle, const char*), "LoaderPluginStarted")
+    TLOU_PLUGIN_BIND(global_loaderLiveEditsServedFn,
+        uint32_t (*)(LoaderHandle), "LoaderLiveEditsServed")
+    TLOU_PLUGIN_BIND(global_loaderLastLiveEditFn,
+        const char* (*)(LoaderHandle), "LoaderLastLiveEdit")
+    TLOU_PLUGIN_BIND(global_loaderSetVersionTextPartFn,
+        int (*)(LoaderHandle, const char*), "LoaderSetVersionTextPart")
 
     return resolved;
 }
@@ -209,11 +202,14 @@ static inline int loaderResolved(const char* name)
     if (strcmp(name, "LoaderFindFunction") == 0)      return global_loaderFindFunctionFn != 0;
     if (strcmp(name, "LoaderDescribeFault") == 0)     return global_loaderDescribeFaultFn != 0;
     if (strcmp(name, "LoaderReportBadArgument") == 0)  return global_loaderReportBadArgumentFn != 0;
+    if (strcmp(name, "LoaderOriginalBytes") == 0)     return global_loaderOriginalBytesFn != 0;
+    if (strcmp(name, "LoaderPluginStarted") == 0)     return global_loaderPluginStartedFn != 0;
+    if (strcmp(name, "LoaderLiveEditsServed") == 0)   return global_loaderLiveEditsServedFn != 0;
+    if (strcmp(name, "LoaderLastLiveEdit") == 0)      return global_loaderLastLiveEditFn != 0;
+    if (strcmp(name, "LoaderSetVersionTextPart") == 0) return global_loaderSetVersionTextPartFn != 0;
     return 0;
 }
 
-/* Each wrapper does nothing and reports failure when its function is not
-   present in this loader. */
 
 static inline void loaderLog(const char* plugin, const char* fmt, ...)
 {
@@ -227,20 +223,8 @@ static inline void loaderLog(const char* plugin, const char* fmt, ...)
     global_loaderLogFn(global_loaderHandle, plugin, "%s", buf);
 }
 
-/*
-    A mod owns one folder inside Mods and everything under it. These answer
-    for the mod whose Init is running: read them in Init and keep a copy of
-    the strings.
 
-        loaderModFolder     Mods\<mod>, where the mod's ini, log and any
-                            cache live
-        loaderLogsFolder    the same folder (Mods\<mod>\Logs before loader
-                            v1.1.0_beta_4)
-        loaderCacheFolder   the same folder (Mods\<mod>\Cache before loader
-                            v1.1.0_beta_4)
 
-    The loader makes no folder inside a mod's folder.
-*/
 static inline const char* loaderModFolder(void)
 {
     return global_loaderModFolderFn
@@ -253,19 +237,8 @@ static inline const char* loaderCacheFolder(void)
          ? global_loaderCacheFolderFn(global_loaderHandle) : "";
 }
 
-/*
-    Hooks the function carrying this signature and calls back on every entry.
-    Several plugins may hook one function; the loader writes a single jump and
-    calls each of them in the order they registered.
 
-        name        the key the located address is cached under
-        signature   the signature string the compiler wrote into the game
-        callback    void (*)(void *registers, void *user)
-        user        handed back to the callback untouched
 
-    Answers 1 when the callback is registered, 0 when the loader is older than
-    this feature or the function could not be hooked.
-*/
 static inline int loaderHookFunction(const char* name, const char* signature,
                                      LoaderHookCallback callback, void* user)
 {
@@ -274,19 +247,12 @@ static inline int loaderHookFunction(const char* name, const char* signature,
                                        callback, user) : 0;
 }
 
-/* One register of a hooked call, by the LOADER_REG_ numbers above. */
 static inline uint64_t loaderHookRegister(void* registers, int which)
 {
     return global_loaderHookRegisterFn
          ? global_loaderHookRegisterFn(global_loaderHandle, registers, which) : 0;
 }
 
-/*
-    Writes one register of a hooked call, by the LOADER_REG_ numbers above.
-    The value written is what the hooked function receives, and what the
-    subscribers called after this one read. 0 where the loader predates this
-    call or the register cannot be written.
-*/
 static inline int loaderHookSetRegister(void* registers, int which,
                                         uint64_t value)
 {
@@ -295,11 +261,6 @@ static inline int loaderHookSetRegister(void* registers, int which,
                                           which, value) : 0;
 }
 
-/*
-    Hooks an instruction rather than a function entry. address must be the
-    first byte of an instruction. 0 where the loader predates this call or the
-    instruction cannot be moved.
-*/
 static inline int loaderHookAddress(const char* name, uint64_t address,
                                     LoaderHookCallback callback, void* user)
 {
@@ -308,49 +269,25 @@ static inline int loaderHookAddress(const char* name, uint64_t address,
                                       callback, user) : 0;
 }
 
-/*
-    The trampoline of a function the loader has hooked under this name: the
-    bytes displaced from its opening, followed by a jump back past the patch.
-    Cast it to a pointer with the game function's own signature and calling
-    convention and call it with that function's arguments; it runs the whole
-    original and returns to the caller, and no subscriber of the hook sees the
-    call. 0 where the loader predates this call or has not hooked that name.
-*/
 static inline uint64_t loaderHookTrampoline(const char* name)
 {
     return global_loaderHookTrampolineFn
          ? global_loaderHookTrampolineFn(global_loaderHandle, name) : 0;
 }
 
-/*
-    For a plugin's own __except filter. Writes the caught fault into the
-    loader's log:
 
-        __except (loaderDescribeFault(GetExceptionInformation(), "the plugin",
-                                      "what it was doing"))
 
-    Answers EXCEPTION_EXECUTE_HANDLER whether or not the loader supplies it.
-*/
 static inline int loaderDescribeFault(void* pointers, const char* plugin,
                                       const char* during)
 {
     if (global_loaderDescribeFaultFn)
         return global_loaderDescribeFaultFn(global_loaderHandle, pointers,
                                             plugin, during);
-    return 1;   /* EXCEPTION_EXECUTE_HANDLER */
+    return 1;
 }
 
-/*
-    Every bounded call in this plugin reports instead of ending the process.
-    strcpy_s, sprintf_s, strcat_s and the rest then return an error when what
-    they are given does not fit, and the loader writes a line naming this
-    plugin.
 
-    Each plugin calls loaderWatchBadArguments for itself, from Init, after
-    loaderBind.
 
-    pluginName  what the line calls this plugin
-*/
 static const char* global_badArgumentPlugin = "a plugin";
 
 static void narrowForLoader(char* out, size_t room, const wchar_t* text) {
@@ -382,9 +319,6 @@ static inline void loaderWatchBadArguments(const char* pluginName) {
     _set_invalid_parameter_handler(badArgumentSeen);
 }
 
-/* The address of the function carrying this signature, for calling rather
-   than hooking it. 0 where the loader predates this call or the function was
-   not found. */
 static inline uint64_t loaderFindFunction(const char* name,
                                           const char* signature)
 {
@@ -403,6 +337,40 @@ static inline int loaderPatch(void* address, const void* bytes, size_t size,
 {
     return global_loaderPatchFn
          ? global_loaderPatchFn(global_loaderHandle, address, bytes, size, expect) : 0;
+}
+
+
+
+static inline int loaderOriginalBytes(const void* address, size_t length,
+                                      void* out)
+{
+    return global_loaderOriginalBytesFn
+         ? global_loaderOriginalBytesFn(global_loaderHandle, address, length, out) : 0;
+}
+
+static inline int loaderPluginStarted(const char* fileName)
+{
+    return global_loaderPluginStartedFn
+         ? global_loaderPluginStartedFn(global_loaderHandle, fileName) : 0;
+}
+
+static inline uint32_t loaderLiveEditsServed(void)
+{
+    return global_loaderLiveEditsServedFn
+         ? global_loaderLiveEditsServedFn(global_loaderHandle) : 0;
+}
+
+static inline const char* loaderLastLiveEdit(void)
+{
+    return global_loaderLastLiveEditFn
+         ? global_loaderLastLiveEditFn(global_loaderHandle) : "";
+}
+
+static inline int loaderSetVersionTextPart(const char* text)
+{
+    volatile int answer = global_loaderSetVersionTextPartFn
+         ? global_loaderSetVersionTextPartFn(global_loaderHandle, text) : 0;
+    return answer;
 }
 
 static inline void* loaderAllocNearGame(size_t size)
@@ -453,7 +421,6 @@ static inline const char* loaderGameExeName(void)
          ? global_loaderGameExeNameFn(global_loaderHandle) : 0;
 }
 
-/* index 0 to 3 for major, minor, build, revision; anything else gives 0. */
 static inline uint32_t loaderGameFileVersion(int index)
 {
     return global_loaderGameFileVersionFn
@@ -484,7 +451,7 @@ static inline const char* loaderConfigFolder(void)
          ? global_loaderConfigFolderFn(global_loaderHandle) : 0;
 }
 
-#endif /* TLOU_PLUGIN */
+#endif
 
 #ifdef __cplusplus
 }

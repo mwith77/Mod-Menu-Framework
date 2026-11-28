@@ -1,11 +1,10 @@
 #include <winver.h>
 
-/* The resources of the Mod Menu Framework: its version and its default
-   settings. Bump the version here when the framework is released. */
+/* Version resource */
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION    1,2,0,0
- PRODUCTVERSION 1,2,0,0
+ FILEVERSION    1,3,0,0
+ PRODUCTVERSION 1,3,0,0
  FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
  FILEFLAGS      0x0L
  FILEOS         VOS_NT_WINDOWS32
@@ -18,12 +17,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName",      "mwith77"
             VALUE "FileDescription",  "Mod Menu Framework"
-            VALUE "FileVersion",      "v1.2.0"
+            VALUE "FileVersion",      "v1.3.0"
             VALUE "InternalName",     "mod_menu_framework"
             VALUE "LegalCopyright",   "mwith77"
             VALUE "OriginalFilename", "mod_menu_framework.dll"
             VALUE "ProductName",      "Mod Menu Framework"
-            VALUE "ProductVersion",   "v1.2.0"
+            VALUE "ProductVersion",   "v1.3.0"
         END
     END
     BLOCK "VarFileInfo"
@@ -32,6 +31,5 @@ BEGIN
     END
 END
 
-/* The default settings: mod_menu_framework.ini byte for byte, which
-   writeDefaultSettings in mod_menu_framework.cpp writes to the mod's folder. */
+/* Default settings */
 DEFAULT_SETTINGS RCDATA "mod_menu_framework.ini"

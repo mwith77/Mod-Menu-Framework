@@ -1,0 +1,127 @@
+// FEATURE EXAMPLES, the tab content page: blocks whose rows are drawn as the tabs of TABS FROM
+// ANOTHER FILE, a page of feature_examples.menupage. It goes with feature_examples.menupage and
+// needs the Mod Menu Framework v1.3.0 or later, which reads comments and tabs.
+//
+// A menupage that a Tab of another menupage names in its TabContentFile is not listed on the MOD
+// CONFIGURATION list: its rows are drawn only in the tabs that take them. It is written as any other
+// menupage. Its controls keep their settings in the settings file its own ConfigurationFile names,
+// whichever page draws them.
+
+DefineMenuPage: [TAB CONTENT EXAMPLE]
+// This page keeps its settings in the same file as FEATURE EXAMPLES, in a section of its own,
+// [tabcontent].
+ConfigurationFile: [feature_examples.ini]
+Content:	{
+				// A Submenu without tabs whose BlockId, firstTabRows, the FIRST tab of TABS FROM ANOTHER FILE
+				// names in its TabContentBlock: the blocks of its Content are that tab's rows. The tab is titled
+				// by its own TabTitle; the Submenu's title is not drawn there.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [SETTINGS]
+					BlockId: [firstTabRows]
+					Content:	{
+									// A Toggle, drawn on the FIRST tab.
+									{	ItemType: [Control]
+										ControlTitle: [First Tab Toggle]
+										Section: [tabcontent]
+										SettingName: [firstToggle]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Kept as <b>firstToggle</b> in [tabcontent] of feature_examples.ini, the settings file feature_examples_tab_content.menupage names. Turn it OFF to lock <b>First Tab Slider</b>.
+															]
+									}
+									// A Slider on the same tab, locked while First Tab Toggle is OFF.
+									{	ItemType: [Control]
+										ControlTitle: [First Tab Slider]
+										Section: [tabcontent]
+										SettingName: [firstSlider]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [10]
+										SliderStepSize: [1]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: [firstToggle = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>First Tab Toggle</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																A number from 0 to 10, kept as <b>firstSlider</b>.
+															]
+									}
+								}
+				}
+				// A second Submenu with the same SubmenuTitle, SETTINGS. TabContentBlock finds a block by its
+				// BlockId, never by its title, so the SECOND tab takes this block and the FIRST tab the one above.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [SETTINGS]
+					BlockId: [secondTabRows]
+					Content:	{
+									// A Heading, drawn on a tab as on any page.
+									{	ItemType: [Heading]
+										HeadingTitle: [Second Tab]
+									}
+									// A Toggle, drawn on the SECOND tab.
+									{	ItemType: [Control]
+										ControlTitle: [Second Tab Toggle]
+										Section: [tabcontent]
+										SettingName: [secondToggle]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Kept as <b>secondToggle</b>. This tab's rows come from a block titled SETTINGS, as the FIRST tab's do: their BlockIds tell the two blocks apart.
+															]
+									}
+								}
+				}
+				// A List whose BlockId, listTabRows, the LIST tab names: the tab draws the List's entries, and
+				// the List keeps the entries that are ON in its own setting, chosenTabEntries, as on any page.
+				{	ItemType: [List]
+					Section: [tabcontent]
+					SettingName: [chosenTabEntries]
+					BlockId: [listTabRows]
+					ListDependency: []
+					ListItems:	{
+									// An entry of the List, ON at first.
+									{	ItemType: [ListControl]
+										ControlTitle: [Entry One]
+										Section: [tabcontent]
+										SettingName: [listOne]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										ListItemValue: [one]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																While ON, the key <b>chosenTabEntries</b> holds <b>one</b>.
+															]
+									}
+									// A second entry, OFF at first.
+									{	ItemType: [ListControl]
+										ControlTitle: [Entry Two]
+										Section: [tabcontent]
+										SettingName: [listTwo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										ListItemValue: [two]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																While ON, the key <b>chosenTabEntries</b> holds <b>two</b>.
+															]
+									}
+								}
+				}
+			}
