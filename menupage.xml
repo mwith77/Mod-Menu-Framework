@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<NotepadPlus>
+    <UserLang name="Mod Menu Framework Menupage" ext="menupage" udlVersion="2.1">
+        <Settings>
+            <Global caseIgnored="no" allowFoldOfComments="no" foldCompact="no" forcePureLC="0" decimalSeparator="0" />
+            <Prefix Keywords1="no" Keywords2="no" Keywords3="no" Keywords4="no" Keywords5="no" Keywords6="no" Keywords7="no" Keywords8="no" />
+        </Settings>
+        <KeywordLists>
+            <Keywords name="Comments">00// 01 02 03 04</Keywords>
+            <Keywords name="Numbers, prefix1"></Keywords>
+            <Keywords name="Numbers, prefix2"></Keywords>
+            <Keywords name="Numbers, extras1"></Keywords>
+            <Keywords name="Numbers, extras2"></Keywords>
+            <Keywords name="Numbers, suffix1"></Keywords>
+            <Keywords name="Numbers, suffix2"></Keywords>
+            <Keywords name="Numbers, range"></Keywords>
+            <Keywords name="Operators1">!= &lt;= &gt;= = &lt; &gt; ( ) ,</Keywords>
+            <Keywords name="Operators2">+ - * /</Keywords>
+            <Keywords name="Folders in code1, open">{ [</Keywords>
+            <Keywords name="Folders in code1, middle"></Keywords>
+            <Keywords name="Folders in code1, close">} ]</Keywords>
+            <Keywords name="Folders in code2, open"></Keywords>
+            <Keywords name="Folders in code2, middle"></Keywords>
+            <Keywords name="Folders in code2, close"></Keywords>
+            <Keywords name="Folders in comment, open"></Keywords>
+            <Keywords name="Folders in comment, middle"></Keywords>
+            <Keywords name="Folders in comment, close"></Keywords>
+            <Keywords name="Keywords1">ConfigurationFile: ReplacesPage: MenuTemplate: Content: ListItems: ItemType: ControlType: PageName: ModPage: PageIndex: PageIndexSetting: PageTextId: PageDataSource: PageType: OpenAs: Section: SettingName: ListItemValue: DefaultValue: MarkAsModified: descriptionHTML: DescriptionHTML: ControlDependency: ListDependency: ControlDescription: ControlDependencyDescription: ListDependencyDescription: SliderMinValue: SliderMaxValue: SliderStepSize: SelectorValues: ToggleDisabledValue: ToggleEnabledValue: Formula: ControlVisibility: SelectorCount: SelectorLabel: SliderSmallestStep: SliderValueText: PresetID: PresetNames: PresetDefault: PresetCustomText: PresetControlID: PresetValue: KeybindAllowMenuKeys: KeybindAllowGameplayKeys: SecondarySettingName: ControllerSettingName: KeybindRequired: SecondaryDefaultValue: ControllerDefaultValue: TabContentFile: TabContentBlock: BlockId: FollowTabs:</Keywords>
+            <Keywords name="Keywords2">Control Submenu List ListControl PageLink Heading KeybindHeading Separator Tab Text Toggle Selector Slider Preset Keybind Fullscreen Fullscreen-With-Tabs Overlay Logarithmic Key SecondKey Controller</Keywords>
+            <Keywords name="Keywords3">True False</Keywords>
+            <Keywords name="Keywords4">NOT AND NAND OR NOR XOR XNOR</Keywords>
+            <Keywords name="Keywords5">IF IFS IFERROR CONCAT FRACTION LET CHOOSE SETTING STEPUP</Keywords>
+            <Keywords name="Keywords6">InheritFromParent OPTION VALUE</Keywords>
+            <Keywords name="Keywords7"></Keywords>
+            <Keywords name="Keywords8"></Keywords>
+            <Keywords name="Delimiters">00" 01\ 02" 03&lt;b&gt; 04 05&lt;/b&gt; 06&lt;br 06&lt;wbr 06&lt;big 06&lt;small 06&lt;strike 06&lt;font 06&lt;img 06&lt;hang 06&lt;spanish 06&lt;/big 06&lt;/small 06&lt;/strike 06&lt;/font 06&lt;/hang 06&lt;/spanish 07 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 08&gt; 09| 10 11| 12DefineMenuPage: 12ControlTitle: 12SubmenuTitle: 12HeadingTitle: 12TabTitle: 12PageTitle: 13 14] 14] 14] 14] 14] 14] 15 16 17 18 19 20 21 22 23</Keywords>
+        </KeywordLists>
+        <Styles>
+            <WordsStyle name="DEFAULT" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="COMMENTS" fgColor="8A8A8A" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="2" nesting="0" />
+            <WordsStyle name="LINE COMMENTS" fgColor="8A8A8A" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="2" nesting="0" />
+            <WordsStyle name="NUMBERS" fgColor="E96A63" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="KEYWORDS1" fgColor="4D94E6" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="KEYWORDS2" fgColor="1DA299" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="KEYWORDS3" fgColor="DF67AD" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="KEYWORDS4" fgColor="E6701C" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="KEYWORDS5" fgColor="A57DE8" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="KEYWORDS6" fgColor="55A41D" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="3" nesting="0" />
+            <WordsStyle name="KEYWORDS7" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="KEYWORDS8" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="OPERATORS" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="FOLDER IN CODE1" fgColor="8A8A8A" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="FOLDER IN CODE2" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="FOLDER IN COMMENT" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS1" fgColor="B98A0A" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="14" />
+            <WordsStyle name="DELIMITERS2" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="1" nesting="12" />
+            <WordsStyle name="DELIMITERS3" fgColor="8A8A8A" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="2" nesting="1" />
+            <WordsStyle name="DELIMITERS4" fgColor="E96A63" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="4" nesting="0" />
+            <WordsStyle name="DELIMITERS5" fgColor="4D94E6" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="50348047" />
+            <WordsStyle name="DELIMITERS6" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS7" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS8" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+        </Styles>
+    </UserLang>
+</NotepadPlus>

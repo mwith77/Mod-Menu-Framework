@@ -1,0 +1,1250 @@
+// FEATURE EXAMPLES: at least one example of every feature of the Mod Menu Framework, from v1.3.0.
+// This page and the three beside it,
+// feature_examples_overlay.menupage, feature_examples_no_sections.menupage and
+// feature_examples_tab_content.menupage, show every feature. Their settings are examples only: no
+// mod reads them.
+//
+// Comments. A line whose first characters, after any spaces or tabs, are // is a comment. The
+// framework takes the whole line out before it reads the file, so a comment draws nothing and
+// leaves no empty line, wherever it stands: above the page, between blocks, between a block's
+// keys, or inside a value written over several lines, such as a description. A // written after a
+// closing ] or } on the same line is a comment too. Anywhere else // is ordinary text, so a web
+// address in a description is shown as written. There are no comments that span several lines: to
+// switch a run of lines off, put // at the start of each one.
+//
+// Frameworks before v1.3.0 do not know comments and stop reading this file at the first one.
+
+// DefineMenuPage names the page: the label of its button on the MOD CONFIGURATION list, and the
+// heading drawn at the top of the page.
+DefineMenuPage: [FEATURE EXAMPLES]
+// PageType says what the page is opened as by its button on the MOD CONFIGURATION list. It is
+// written at the start of the block it belongs to: at the top of a menupage straight after
+// DefineMenuPage, on a Submenu after its SubmenuTitle, on a PageLink after its PageTitle.
+// Fullscreen, which is also what leaving the key out does, fills the screen. Overlay draws the page
+// centred over the list, as feature_examples_overlay.menupage shows. Fullscreen-With-Tabs makes it a
+// page with tabs, which fills the screen and whose Content holds only Tab blocks, as the Submenu
+// TABS shows. OpenAs, the older name of PageType, is still read, so menupages written before
+// PageType work unchanged: it takes Fullscreen and Overlay, and where a block writes both, PageType
+// is used. The Accessibility PageLink near the end of this page is written with OpenAs.
+PageType: [Fullscreen]
+// ConfigurationFile names the settings file the page's controls read and write. A name alone is a
+// file beside mod_menu_framework.dll, in Mods\Mod Menu Framework; a name with a backslash, such as
+// [My Mod\my_mod.ini], is a path inside the game's Mods folder.
+ConfigurationFile: [feature_examples.ini]
+// MenuTemplate names the layout the page is built on: a file in Game Menus\Menu Templates, written
+// without its .json. The page's submenus are built on the same layout. page-framework is the layout
+// used when the key is left out, but naming it is not the same as leaving the key out: a page that
+// names a MenuTemplate is built from that template alone, so every button that opens it, one that
+// opens it as an overlay included, opens it in that layout, with its heading and its description
+// pane. A page that is to open as an overlay leaves the key out.
+MenuTemplate: [page-framework]
+// ReplacesPage makes a page stand in for one of the game's own pages, named as the game names it.
+// It belongs in a menupage in the Game Menus folder, whose pages are not listed on MOD
+// CONFIGURATION: Game Menus\options.menupage rebuilds the game's Options page with it, to add the
+// MOD CONFIGURATION button. This page replaces nothing, so the key is only shown here, switched
+// off by the // in front of it:
+//
+// ReplacesPage: [menu/page-options-v3]
+// Formula defines a calculation of the page's own, written name(inputs) = calculation, which any
+// value on this page may use as it uses a function. Each Formula key holds one formula. slotKey
+// turns a slot's number into the name of its key in the settings file, so slotKey(2) is
+// slot2Volume: Slot Volume on the EXPRESSIONS page uses it for its SettingName and in its
+// description.
+Formula:	[
+				// CONCAT joins its values into one piece of text.
+				slotKey(slot) = CONCAT("slot", slot, "Volume")
+			]
+Content:	{
+				// A Heading draws a title with a line beside it, to group the rows after it. It holds no value and
+				// cannot be chosen. It takes HeadingTitle, and besides that only PageIndex and PageIndexSetting.
+				// The title is drawn exactly as it is written, so a heading in capitals is written in capitals.
+				{	ItemType: [Heading]
+					HeadingTitle: [THE BASICS]
+				}
+				// A Toggle switches a setting between two values. ToggleDisabledValue and ToggleEnabledValue each
+				// give the label shown, in quotes, then = and the value the settings file keeps. Section and
+				// SettingName say where it is kept: here, the key exampleToggle in the [basics] section.
+				// DefaultValue is the value Reset to Defaults puts back. MarkAsModified: [True] draws a bullet
+				// point beside the title while the value differs from its default. ControlDependency: [] means the
+				// control is never locked.
+				{	ItemType: [Control]
+					ControlTitle: [Example Toggle]
+					Section: [basics]
+					SettingName: [exampleToggle]
+					ControlType: [Toggle]
+					ToggleDisabledValue: ["OFF" = 0]
+					ToggleEnabledValue: ["ON" = 1]
+					DefaultValue: [1]	// Reset to Defaults puts back ON
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											Switches the key <b>exampleToggle</b> in the [basics] section of feature_examples.ini between 0 (OFF) and 1 (ON).
+											// This line is a comment: it is not shown, and it leaves no empty line behind.
+											Turn it OFF to lock <b>Example Slider</b>.
+										]
+				}
+				// A Selector offers a list of options, up to 12. SelectorValues lists them, separated by commas:
+				// each is a label in quotes, then = and the value the settings file keeps.
+				{	ItemType: [Control]
+					ControlTitle: [Example Selector]
+					Section: [basics]
+					SettingName: [exampleSelector]
+					ControlType: [Selector]
+					SelectorValues: ["Low" = 1, "Medium" = 2, "High" = 3]
+					DefaultValue: [2]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											Keeps 1, 2 or 3 in the key <b>exampleSelector</b>.
+											Hidden Until Shown, on the EXPRESSIONS page, is locked while this is <b>Low</b>.
+										]
+				}
+				// The values a Selector keeps may be words as well as numbers.
+				{	ItemType: [Control]
+					ControlTitle: [Text Selector]
+					Section: [basics]
+					SettingName: [textSelector]
+					ControlType: [Selector]
+					SelectorValues: ["Morning" = morning, "Noon" = noon, "Night" = night]
+					DefaultValue: [noon]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											Keeps a word, morning, noon or night, in the key <b>textSelector</b>.
+										]
+				}
+				// A Slider sets a number from SliderMinValue to SliderMaxValue, moving by SliderStepSize.
+				// ControlDependency locks the control while its condition does not hold, here while Example Toggle
+				// is not ON; a name in it without a section is looked for in the block's own Section.
+				// ControlDependencyDescription is the text shown under the description while the control is
+				// locked.
+				{	ItemType: [Control]
+					ControlTitle: [Example Slider]
+					Section: [basics]
+					SettingName: [exampleSlider]
+					ControlType: [Slider]
+					SliderMinValue: [0]
+					SliderMaxValue: [100]
+					SliderStepSize: [5]
+					DefaultValue: [50]
+					MarkAsModified: [True]
+					ControlDependency: [exampleToggle = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Example Toggle</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											A number from 0 to 100, in steps of 5, kept in the key <b>exampleSlider</b>.
+										]
+				}	// the end of Example Slider
+				// A Separator draws a plain line across the page. It takes no key but ItemType, PageIndex and
+				// PageIndexSetting.
+				{	ItemType: [Separator]
+				}
+				// A Heading whose title is written with small letters: it is drawn with them, as written.
+				{	ItemType: [Heading]
+					HeadingTitle: [Pages of Examples]
+				}
+				// A Submenu draws a button, labelled with SubmenuTitle, that opens a page of its own holding the
+				// blocks in its Content, headed with the same title. PageType, written after SubmenuTitle, says
+				// what that page is opened as, as at the top of a menupage: Fullscreen, here, is the same as
+				// leaving the key out. The Submenu TABS has Fullscreen-With-Tabs, and MORE, on
+				// feature_examples_overlay.menupage, has Overlay.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [SLIDERS]
+					PageType: [Fullscreen]
+					Content:	{
+									// SliderStepSize: [Logarithmic] makes the step grow with the value: 0.1 below 10, 1 from 10 to
+									// 100, 10 from 100 to 1000, and so on. SliderSmallestStep sets the finest step allowed, so with
+									// 0.25 the slider moves in quarters below 10. SliderValueText is the text the slider shows in
+									// place of its number, worked out with VALUE standing for the number: here x0.25, x1, x2.5.
+									{	ItemType: [Control]
+										ControlTitle: [Multiplier]
+										Section: [sliders]
+										SettingName: [multiplier]
+										ControlType: [Slider]
+										SliderMinValue: [0.25]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										SliderValueText: [CONCAT("x", VALUE)]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																A multiplier from x0.25 to x100. It moves in quarters below 10 and in ones from 10 to 100.
+																Its SliderValueText shows the value with an x in front.
+															]
+									}
+									// SliderStepSize may also be a list of step bands, each a pair (step size,limit). From
+									// SliderMinValue up to the first limit the slider moves by the first step size, and from each
+									// limit up to the next by the next step size, counted from that limit. The limits rise, and the
+									// last is at least SliderMaxValue. Spaces and line breaks may stand around the numbers, commas
+									// and brackets. A list written any other way, or one whose last limit is below SliderMaxValue,
+									// writes a line in the log, and the slider then steps as with Logarithmic. Here the slider moves
+									// by 0.1 up to 5, by 0.5 up to 10, by 1 up to 20, by 5 up to 50 and by 10 up to 100. Frameworks
+									// before v1.3.0 do not know step bands and move such a slider by 1.
+									{	ItemType: [Control]
+										ControlTitle: [Banded Multiplier]
+										Section: [sliders]
+										SettingName: [bandedMultiplier]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SliderValueText: [CONCAT("x", VALUE)]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																A multiplier from x0.1 to x100. It moves in steps of 0.1 up to 5, 0.5 up to 10, 1 up to 20,
+																5 up to 50 and 10 up to 100.
+															]
+									}
+									// IF(condition, value when it holds, value when it does not) chooses between two values: this
+									// slider shows Off at 0 and the number of seconds above it.
+									{	ItemType: [Control]
+										ControlTitle: [Delay]
+										Section: [sliders]
+										SettingName: [delay]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [30]
+										SliderStepSize: [1]
+										SliderValueText: [IF(VALUE = 0, "Off", CONCAT(VALUE, " sec"))]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many seconds to wait, from 0 to 30. At 0 the slider shows <b>Off</b>.
+															]
+									}
+									// A Submenu may hold other Submenus.
+									{	ItemType: [Submenu]
+										SubmenuTitle: [SLIDER LIMITS]
+										Content:	{
+														// An ordinary slider, which the slider after it reads.
+														{	ItemType: [Control]
+															ControlTitle: [Lower Bound]
+															Section: [sliders]
+															SettingName: [lowerBound]
+															ControlType: [Slider]
+															SliderMinValue: [0]
+															SliderMaxValue: [90]
+															SliderStepSize: [10]
+															DefaultValue: [20]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					The lower end of a range, from 0 to 90. Upper Bound always stays at least one step above it.
+																				]
+														}
+														// SliderMinValue and SliderMaxValue may be calculations: anything but a plain number is worked
+														// out, and worked out again whenever a value it reads changes. STEPUP(number) is the value one
+														// step above the number on this slider's own scale, so Upper Bound can never be set below one step
+														// above Lower Bound.
+														{	ItemType: [Control]
+															ControlTitle: [Upper Bound]
+															Section: [sliders]
+															SettingName: [upperBound]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(lowerBound)]
+															SliderMaxValue: [100]
+															SliderStepSize: [10]
+															DefaultValue: [80]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					The upper end of the range. Its lowest value is one step above <b>Lower Bound</b>: raise Lower Bound past it and this slider is moved up to match.
+																				]
+														}
+													}
+									}
+								}
+				}
+				// A page of Selector and Preset examples.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [SELECTORS AND PRESETS]
+					Content:	{
+									// A Preset sets several settings at once. PresetID gives it a name no other Preset of any page has.
+									// PresetNames lists its options in quotes, separated by commas, numbered from 1 in that order. Each
+									// control a preset sets, on this page or another, names the Preset in PresetControlID and gives its
+									// values in PresetValue: for each preset number, in round brackets, the number and the value, any
+									// value the control takes (an option's value or label, a number, or a calculation). A control a
+									// preset gives no value keeps its own when that preset is chosen. Number 0 stands for the settings'
+									// defaults, under the label PresetDefault gives, which is never offered as a choice: it is shown in
+									// place of Custom while every setting given a number 0 holds it, as Reset to Defaults leaves them.
+									// PresetCustomText labels the option shown while the settings match no preset, Custom where the key
+									// is left out. A Preset keeps no value of its own, so it needs no SettingName. For MarkAsModified, a
+									// Preset with a number 0 is at its default while number 0 holds. One without is at its default
+									// while the preset its DefaultValue names is shown: DefaultValue on a Preset is the number of a
+									// preset, 1 for the first. A Preset with neither never draws the bullet point. Strength Presets, on
+									// NO SECTIONS EXAMPLE, shows DefaultValue.
+									{	ItemType: [Control]
+										ControlTitle: [Quality Preset]
+										Section: [presets]
+										ControlType: [Preset]
+										PresetID: [featureexamplesquality]
+										PresetNames: ["Low", "High"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Sets <b>Detail</b> and <b>Distance</b> together. <b>Low</b> sets 1 and 25, <b>High</b> 3 and 100.
+																
+																<b>Default</b> shows while both hold their defaults. Change either by hand and this shows <b>Custom</b>. Choosing a preset from Custom keeps those values aside, and choosing Custom again puts them back.
+															]
+									}
+									// An ordinary Selector, the first of the two settings the presets set.
+									{	ItemType: [Control]
+										ControlTitle: [Detail]
+										Section: [presets]
+										SettingName: [detail]
+										ControlType: [Selector]
+										SelectorValues: ["Low" = 1, "Medium" = 2, "High" = 3]
+										DefaultValue: [2]
+										PresetControlID: [featureexamplesquality]
+										PresetValue: [(0, 2), (1, 1), (2, 3)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																One of the two settings <b>Quality Preset</b> sets.
+															]
+									}
+									// An ordinary Slider, the second setting the presets set.
+									{	ItemType: [Control]
+										ControlTitle: [Distance]
+										Section: [presets]
+										SettingName: [distance]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [100]
+										SliderStepSize: [5]
+										DefaultValue: [50]
+										PresetControlID: [featureexamplesquality]
+										PresetValue: [(0, 50), (1, 25), (2, 100)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																The other setting <b>Quality Preset</b> sets.
+															]
+									}
+									// A line between the presets and the next example.
+									{	ItemType: [Separator]
+									}
+									// An ordinary Slider, whose value is the number of options the Selector after it offers.
+									{	ItemType: [Control]
+										ControlTitle: [Choice Count]
+										Section: [selectors]
+										SettingName: [choiceCount]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [5]
+										SliderStepSize: [1]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many options <b>Counted Choice</b> offers, from 1 to 5.
+															]
+									}
+									// SelectorCount gives the number of options as a calculation, here the value of Choice Count; with
+									// no SelectorValues, the options are kept as 1, 2, 3 and so on. SelectorLabel gives each option's
+									// label, worked out with OPTION standing for the option's number.
+									{	ItemType: [Control]
+										ControlTitle: [Counted Choice]
+										Section: [selectors]
+										SettingName: [countedChoice]
+										ControlType: [Selector]
+										SelectorCount: [choiceCount]
+										SelectorLabel: [CONCAT("Choice ", OPTION)]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Offers as many options as <b>Choice Count</b> says, each kept as its number. Lower Choice Count below the option chosen here and this moves to the last option left.
+															]
+									}
+								}
+				}
+				// A page with a List, its entries and two linked controls.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [LISTS]
+					Content:	{
+									// The toggle the List's ListDependency reads.
+									{	ItemType: [Control]
+										ControlTitle: [Use The List]
+										Section: [lists]
+										SettingName: [listsEnabled]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Turn it OFF to lock every row of the list below.
+															]
+									}
+									// A List keeps several entries in one setting, written one after another with commas between them:
+									// here chosenExtras holds maps, notes, 40, red at first. The List draws no row of its own; each
+									// block in its ListItems draws one. ListDependency locks every row of the List while its condition
+									// does not hold, and ListDependencyDescription is the text shown under the description meanwhile.
+									{	ItemType: [List]
+										Section: [lists]
+										SettingName: [chosenExtras]
+										ListDependency: [listsEnabled = 1]
+										ListDependencyDescription:	[
+																		To modify this setting, set <b>Use The List</b> to <b>ON</b>.
+																	]
+										ListItems:	{
+														// A ListControl is a Toggle that belongs to a List: while it is ON, its ListItemValue is one of
+														// the List's entries. It keeps its own ON or OFF in its own SettingName as well.
+														{	ItemType: [ListControl]
+															ControlTitle: [Maps]
+															Section: [lists]
+															SettingName: [listMaps]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															ListItemValue: [maps]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					While ON, the list holds <b>maps</b>.
+																				]
+														}
+														// A second entry, written as the first.
+														{	ItemType: [ListControl]
+															ControlTitle: [Notes]
+															Section: [lists]
+															SettingName: [listNotes]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															ListItemValue: [notes]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					While ON, the list holds <b>notes</b>.
+																				]
+														}
+														// InheritFromParent takes a key's value from the block this one stands in: this ListControl's
+														// Section is the List's, [lists]. It works on the title (ControlTitle, SubmenuTitle, PageTitle),
+														// Section, DefaultValue, MarkAsModified, ControlDescription, the dependency description
+														// (ControlDependencyDescription, ListDependencyDescription) and DescriptionHTML, which take that
+														// block's value, and on ControlDependency and ListDependency, as the linked control below shows.
+														// ItemType, HeadingTitle, ControlType and SettingName refuse it. Any other key does not understand
+														// it and keeps the word InheritFromParent itself as its value. On a block that stands in no other,
+														// the key is left empty.
+														{	ItemType: [ListControl]
+															ControlTitle: [Photos]
+															Section: [InheritFromParent]
+															SettingName: [listPhotos]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															ListItemValue: [photos]
+															DefaultValue: [0]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					While ON, the list holds <b>photos</b>. OFF at first.
+																				]
+														}
+														// A Heading or a Separator may stand among a List's ListItems.
+														{	ItemType: [Separator]
+														}
+														// A ListItemValue written as a block in [{ }] links a control to the entry: its row is drawn under
+														// the entry's, and while the entry is ON the List holds that control's value. The linked block
+														// names its own ItemType, SettingName and ControlType. The block it stands in is the entry, so
+														// InheritFromParent takes the entry's Section, MarkAsModified and ControlDescription here; in
+														// ControlDependency the word stands for the entry's own ControlDependency (True where it has none).
+														// The List's ListDependency locks the linked control as well.
+														{	ItemType: [ListControl]
+															ControlTitle: [Volume Entry]
+															Section: [lists]
+															SettingName: [listVolumeOn]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															// The linked control: a whole block, with its own ItemType, written inside the brackets of
+															// ListItemValue as [{ ... }].
+															ListItemValue: [{
+																				ItemType: [Control]
+																				ControlTitle: [Entry Volume]
+																				Section: [InheritFromParent]
+																				SettingName: [listVolume]
+																				ControlType: [Slider]
+																				SliderMinValue: [0]
+																				SliderMaxValue: [100]
+																				SliderStepSize: [10]
+																				DefaultValue: [40]
+																				MarkAsModified: [InheritFromParent]
+																				ControlDependency: [InheritFromParent AND (listVolumeOn = 1)]
+																				ControlDependencyDescription:	[
+																													To modify this setting, set <b>Volume Entry</b> to <b>ON</b>.
+																												]
+																				ControlDescription: [InheritFromParent]
+																			}]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					While ON, the list holds the number <b>Entry Volume</b> is set to.
+																				]
+														}
+														// A linked Selector: the List holds the value of the option chosen.
+														{	ItemType: [ListControl]
+															ControlTitle: [Colour Entry]
+															Section: [lists]
+															SettingName: [listColourOn]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															// The linked control, a Selector, written inside the brackets of ListItemValue as [{ ... }].
+															ListItemValue: [{
+																				ItemType: [Control]
+																				ControlTitle: [Entry Colour]
+																				Section: [InheritFromParent]
+																				SettingName: [listColour]
+																				ControlType: [Selector]
+																				SelectorValues: ["Red" = red, "Green" = green, "Blue" = blue]
+																				DefaultValue: [red]
+																				MarkAsModified: [InheritFromParent]
+																				ControlDependency: [InheritFromParent AND (listColourOn = 1)]
+																				ControlDependencyDescription:	[
+																													To modify this setting, set <b>Colour Entry</b> to <b>ON</b>.
+																												]
+																				ControlDescription: [InheritFromParent]
+																			}]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					While ON, the list holds the colour <b>Entry Colour</b> names.
+																				]
+														}
+													}
+									}
+								}
+				}
+				// A page of calculations, which the framework calls expressions. A title, a description, a
+				// SettingName, a DefaultValue or an option's label is worked out as a calculation when it begins
+				// with the name of a function, or of a Formula, followed by a bracket; otherwise it is text.
+				// ControlVisibility, SelectorCount, SelectorLabel and SliderValueText are always calculations, and
+				// so are SliderMinValue and SliderMaxValue unless they are plain numbers. The functions are IF,
+				// IFS, IFERROR, CONCAT, FRACTION, LET, CHOOSE, SETTING and STEPUP, and calculations add, subtract,
+				// multiply and divide with + - * / and brackets. Write spaces around a minus sign: a-b is read as
+				// one name.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [EXPRESSIONS]
+					Content:	{
+									// An option's label may be a calculation, worked out each time it is shown: a label without quotes
+									// that begins with the name of a function and a bracket. A bare name, such as slot2Volume, reads
+									// the control that keeps that key or, where none does, the settings file itself, in the block's
+									// own Section.
+									{	ItemType: [Control]
+										ControlTitle: [Active Slot]
+										Section: [slots]
+										SettingName: [activeSlot]
+										ControlType: [Selector]
+										SelectorValues: [CONCAT("Slot 1: ", slot1Volume) = 1, CONCAT("Slot 2: ", slot2Volume) = 2, CONCAT("Slot 3: ", slot3Volume) = 3]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Chooses which of three slots the two rows below show. Each option's label shows the volume its slot holds.
+															]
+									}
+									// SettingName may be a calculation, and the control then follows it: this slider reads and writes
+									// slot1Volume, slot2Volume or slot3Volume, as Active Slot says, through the page's Formula
+									// slotKey. Its title and its description are calculations too, and so is its DefaultValue:
+									// CHOOSE(position, value, value, ...) picks the value at that position, so the default is 80, 60
+									// or 40 for slots 1, 2 and 3.
+									{	ItemType: [Control]
+										ControlTitle: [CONCAT("Slot ", activeSlot, " Volume")]
+										Section: [slots]
+										SettingName: [slotKey(activeSlot)]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [100]
+										SliderStepSize: [5]
+										DefaultValue: [CHOOSE(activeSlot, 80, 60, 40)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																CONCAT("The volume of slot ", activeSlot, ", kept in the key <b>", slotKey(activeSlot), "</b>. Choose another slot above and this row follows it. Reset to Defaults puts back ", CHOOSE(activeSlot, 80, 60, 40), ".")
+															]
+									}
+									// The same without a Formula: CONCAT joins slot, the slot's number and Muted into the name of the
+									// key. In the description, SETTING(text) reads the setting the text names, so the name may itself
+									// be worked out.
+									{	ItemType: [Control]
+										ControlTitle: [Slot Muted]
+										Section: [slots]
+										SettingName: [CONCAT("slot", activeSlot, "Muted")]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																CONCAT("Mutes slot ", activeSlot, ". Slot ", activeSlot, " is ", IF(SETTING(CONCAT("slot", activeSlot, "Muted")) = 1, "muted", "not muted"), ".")
+															]
+									}
+									// A line between the slot rows and the next example.
+									{	ItemType: [Separator]
+									}
+									// IFERROR(value, value instead) gives its second value where the first cannot be worked out: the
+									// settings file has no key noSuchKey, so the description shows the word nothing in its place.
+									{	ItemType: [Control]
+										ControlTitle: [Show Hidden Row]
+										Section: [expressions]
+										SettingName: [showHidden]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																CONCAT("Shows the row below while ON. The key noSuchKey reads as ", IFERROR(SETTING("noSuchKey"), "nothing"), ", as the settings file has no such key.")
+															]
+									}
+									// ControlVisibility hides the row while its condition does not hold. A condition compares with =
+									// != < > <= >= and joins comparisons with AND, OR, XOR and NOT, and the opposites NAND, NOR and
+									// XNOR, with brackets to group them. In a ControlDependency each comparison is a name on the left
+									// and a value on the right; in ControlVisibility either side may be a calculation. A name written
+									// section.key reads that section: the row is also locked unless Example Toggle, in [basics], is ON
+									// and Example Selector, in [basics], is not Low.
+									{	ItemType: [Control]
+										ControlTitle: [Hidden Until Shown]
+										Section: [expressions]
+										SettingName: [hiddenSlider]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [10]
+										SliderStepSize: [1]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: [(basics.exampleToggle = 1) AND NOT (basics.exampleSelector = 1)]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Example Toggle</b> to <b>ON</b> and <b>Example Selector</b> to <b>Medium</b> or <b>High</b>.
+																		]
+										ControlVisibility: [showHidden = 1]
+										ControlDescription:	[
+																A row that is shown only while <b>Show Hidden Row</b> is ON.
+															]
+									}
+									// FRACTION(number) writes a number as a whole number or a fraction, so 1.5 is 3/2. LET(name,
+									// value, ..., result) gives values names for use in its result. IFS(condition, value, condition,
+									// value, ...) gives the value after the first condition that holds; True always holds.
+									{	ItemType: [Control]
+										ControlTitle: [Fraction]
+										Section: [expressions]
+										SettingName: [fractionValue]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [4]
+										SliderStepSize: [0.25]
+										SliderValueText: [FRACTION(VALUE)]
+										DefaultValue: [1.5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																LET(v, fractionValue, CONCAT("This slider holds ", FRACTION(v), ", which is ", IFS(v < 1, "less than one", v = 1, "exactly one", True, "more than one"), "."))
+															]
+									}
+								}
+				}
+				// A page about which setting a block names.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [SETTINGS AND SECTIONS]
+					Content:	{
+									// Several blocks may name one setting. This Selector and the Slider after it both keep the key
+									// speed in [shared]: both are drawn, and either changes the one value. They should give the same
+									// DefaultValue; where they differ, the first block's is used and the log says so. While the
+									// setting holds a value the Selector does not offer, such as 70, the Selector shows that value,
+									// and its next step goes to the nearest option in that direction.
+									{	ItemType: [Control]
+										ControlTitle: [Speed Steps]
+										Section: [shared]
+										SettingName: [speed]
+										ControlType: [Selector]
+										SelectorValues: ["Slow" = 25, "Normal" = 50, "Fast" = 100]
+										DefaultValue: [50]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Sets the key <b>speed</b> in fixed steps. <b>Fine Speed</b> below sets the same key one by one.
+															]
+									}
+									// The second control of the setting speed, a Slider.
+									{	ItemType: [Control]
+										ControlTitle: [Fine Speed]
+										Section: [shared]
+										SettingName: [speed]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [100]
+										SliderStepSize: [1]
+										DefaultValue: [50]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Sets the key <b>speed</b> one by one. <b>Speed Steps</b> above sets the same key.
+															]
+									}
+									// A line between the shared setting and the next example.
+									{	ItemType: [Separator]
+									}
+									// Two sections may hold keys of the same name: [left] and [right] both hold level, and the two
+									// sliders are two separate settings.
+									{	ItemType: [Control]
+										ControlTitle: [Left Level]
+										Section: [left]
+										SettingName: [level]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [100]
+										SliderStepSize: [10]
+										DefaultValue: [50]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																The key <b>level</b> in [left]. At 0 it locks <b>Right Level</b>.
+															]
+									}
+									// A name written section.key says which section it reads: this slider is locked while left.level
+									// is 0, and its description reads both keys.
+									{	ItemType: [Control]
+										ControlTitle: [Right Level]
+										Section: [right]
+										SettingName: [level]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [100]
+										SliderStepSize: [10]
+										DefaultValue: [50]
+										MarkAsModified: [True]
+										ControlDependency: [left.level > 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Left Level</b> above <b>0</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("The key <b>level</b> in [right]. Left holds ", left.level, " and right holds ", right.level, ".")
+															]
+									}
+									// A line between the sections example and the next.
+									{	ItemType: [Separator]
+									}
+									// A block with no Section keeps its key wherever the settings file holds it: this Toggle has no
+									// Section, and feature_examples.ini keeps foundAnywhere in [other], a section no block names. A
+									// key that no section holds is added to [settings]. A name without a section in such a block's
+									// conditions and calculations is looked for among every control of the settings file.
+									{	ItemType: [Control]
+										ControlTitle: [Found Without Section]
+										SettingName: [foundAnywhere]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Has no Section: it finds the key <b>foundAnywhere</b> in the [other] section of the settings file.
+															]
+									}
+								}
+				}
+				// A page whose rows are drawn in another order than written.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [ROW ORDER]
+					Content:	{
+									// PageIndex places a row by number, whatever order the blocks are written in: rows are drawn
+									// lowest number first. A block without one counts as numbered by its place among the blocks, so a
+									// page that numbers none is drawn in the order written. This row is written first and drawn third.
+									{	ItemType: [Control]
+										ControlTitle: [Row C]
+										Section: [order]
+										SettingName: [rowC]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										PageIndex: [3]
+										ControlDescription:	[
+																Written first in the file, drawn third: PageIndex 3.
+															]
+									}
+									// PageIndex 1: written second, drawn first.
+									{	ItemType: [Control]
+										ControlTitle: [Row A]
+										Section: [order]
+										SettingName: [rowA]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										PageIndex: [1]
+										ControlDescription:	[
+																Written second in the file, drawn first: PageIndex 1.
+															]
+									}
+									// PageIndex 2: written third, drawn second.
+									{	ItemType: [Control]
+										ControlTitle: [Row B]
+										Section: [order]
+										SettingName: [rowB]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										PageIndex: [2]
+										ControlDescription:	[
+																Written third in the file, drawn second: PageIndex 2.
+															]
+									}
+									// PageIndexSetting places a row by the value of a control instead: a value of n draws it straight
+									// after the row whose PageIndex is n, and 0 draws it above them all. Here the control is Heading
+									// Place. A Heading has no Section, so the name is looked for among every control of the settings
+									// file. Pages are built when the game starts, so the row moves the next time the game is started.
+									{	ItemType: [Heading]
+										HeadingTitle: [This Heading Moves]
+										PageIndexSetting: [headingPlace]
+									}
+									// The control the heading's PageIndexSetting reads. Its SliderValueText names the place in words.
+									{	ItemType: [Control]
+										ControlTitle: [Heading Place]
+										Section: [order]
+										SettingName: [headingPlace]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [3]
+										SliderStepSize: [1]
+										SliderValueText: [CHOOSE(VALUE + 1, "Top", "After Row A", "After Row B", "After Row C")]
+										PageIndex: [4]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Where <b>This Heading Moves</b> is drawn. A change takes effect the next time the game is started.
+															]
+									}
+								}
+				}
+				// A page of description examples.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [DESCRIPTIONS]
+					Content:	{
+									// A description is read as markup: <b> and </b> make the words between them bold, and <br> starts
+									// a new line. Each line break written inside the brackets is kept, and so is an empty line.
+									{	ItemType: [Control]
+										ControlTitle: [Bold Words]
+										Section: [descriptions]
+										SettingName: [boldWords]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Words between <b>these marks</b> are drawn bold.
+																
+																The empty line above is kept, as written. A web address such as https://www.nexusmods.com keeps its two slashes.
+															]
+									}
+									// DescriptionHTML: [False] shows the description exactly as written, markup included. Leaving the
+									// key out, or writing [True], reads the markup. It applies to the ControlDependencyDescription
+									// too.
+									{	ItemType: [Control]
+										ControlTitle: [Markup Off]
+										Section: [descriptions]
+										SettingName: [markupOff]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										DescriptionHTML: [False]
+										ControlDescription:	[
+																With DescriptionHTML set to False, <b>these marks</b> are shown as written, and so are 2 < 3 and A & B.
+															]
+									}
+									// DescriptionHTML: [True], the same as leaving it out. Besides <b> and <br>, the markup takes
+									// <font color=...> with a colour written #RRGGBB or the name of one of the game's colours, such as
+									// t2-red.
+									{	ItemType: [Control]
+										ControlTitle: [Markup On]
+										Section: [descriptions]
+										SettingName: [markupOn]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										DescriptionHTML: [True]
+										ControlDescription:	[
+																With DescriptionHTML set to True, markup is read: <font color="t2-red">these words are red</font>,<br>and this starts a new line.
+															]
+									}
+									// MarkAsModified: [False] draws no bullet point beside the title when the value differs from its
+									// default.
+									{	ItemType: [Control]
+										ControlTitle: [No Bullet When Changed]
+										Section: [descriptions]
+										SettingName: [noBullet]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [False]
+										ControlDependency: []
+										ControlDescription:	[
+																Draws no bullet point beside its title when changed: MarkAsModified is False.
+															]
+									}
+									// A control with a ControlDependency and no ControlDependencyDescription shows, while locked, a
+									// sentence the framework makes from the condition: To modify this setting, markupOn = 1.
+									{	ItemType: [Control]
+										ControlTitle: [Plain Lock Text]
+										Section: [descriptions]
+										SettingName: [plainLock]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [markupOn = 1]
+										ControlDescription:	[
+																Locked while <b>Markup On</b> is OFF, with the text the framework writes for a condition that has no description.
+															]
+									}
+									// A Text draws a row with its title and no value. It can be chosen with the keys and the mouse,
+									// and its description is then shown; it holds no setting, so it writes nothing to the settings
+									// file, draws no bullet point and is passed over by Reset to Defaults. It takes ControlTitle and
+									// ControlDescription, and besides them only DescriptionHTML, PageIndex, PageIndexSetting and
+									// BlockId; it inherits none of them, and its title and description are shown as written, never
+									// worked out as expressions.
+									{	ItemType: [Text]
+										ControlTitle: [A Row of Text]
+										ControlDescription:	[
+																A Text row shows its description when it is chosen, and changes nothing: it holds no value, writes nothing to feature_examples.ini, draws no bullet point and is not touched by <b>Reset to Defaults</b>.
+																
+																It suits notes, instructions and transcripts.
+															]
+									}
+								}
+				}
+				// A page of Keybind examples.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [KEYBINDS]
+					Content:	{
+									// A toggle that locks Menu Keys Allowed below through its ControlDependency. While a Keybind is
+									// locked its boxes cannot be chosen, and none is outlined or counted as unbound. The lock puts aside
+									// what the boxes hold and shows the default, and the unlock gives back what was put aside, as for
+									// any control. A box KeybindRequired names that is empty as the Keybind locks first takes back the
+									// key or button it last held: set another key, unbind it, turn this ON and then OFF, and that key
+									// comes back, also where the game was closed and started again before this was turned ON: the key
+									// or button each such box last held is kept in Mod_Settings_Cache.ini. A box that has never held
+									// one stays empty.
+									{	ItemType: [Control]
+										ControlTitle: [Lock Menu Keys]
+										Section: [keybinds]
+										SettingName: [lockMenuKeys]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Locks <b>Menu Keys Allowed</b> while ON.
+															]
+									}
+									// A KeybindHeading draws the heading the game's Customise Controls page has over its keybind rows:
+									// its title and a line, then a wide box with the keyboard and mouse icon over the first two boxes of
+									// the keybind rows under it, and a small box with the controller icon over the third. It takes the
+									// same keys as a Heading: HeadingTitle, and besides that only PageIndex and PageIndexSetting. It is
+									// as tall as a Heading under other rows, even as a page's first row. Where keys cannot be set from
+									// their rows it is drawn as a Heading.
+									{	ItemType: [KeybindHeading]
+										HeadingTitle: [GENERAL]
+									}
+									// A Keybind sets keys on a row of three boxes, as the game's own Customise Controls rows: the primary
+									// key (SettingName), a secondary key (SecondarySettingName) and a controller button
+									// (ControllerSettingName), each kept under its own name in the Section. A key is kept as its Windows
+									// virtual-key code in hexadecimal: 0x76 is F7, and a mouse button can be set as well (0x01 is the left
+									// button); a controller button by its name: PadA, PadB, PadX, PadY, PadLB, PadRB, PadLT, PadRT,
+									// PadStart, PadBack, PadLS, PadRS, PadUp, PadDown, PadLeft or PadRight. Left and right, or the mouse,
+									// choose a box; choose the row, then hold the new key or button until the bar fills. Esc cancels, as
+									// do ten seconds with nothing pressed. The game's Unbind (V) empties the box chosen: 0x00 for a key,
+									// None for the controller button. DefaultValue is the key Reset to Defaults puts back in the first
+									// box, SecondaryDefaultValue the key it puts back in the second and ControllerDefaultValue the
+									// controller button; one left out puts its box back empty. A box whose name the settings file does
+									// not hold shows its default. A Keybind that names no SecondarySettingName or no
+									// ControllerSettingName shows that box disabled. KeybindAllowMenuKeys: [True] allows keys the game
+									// uses in its menus, and KeybindAllowGameplayKeys: [True] keys it uses in play; a key the game uses
+									// that is not allowed is refused. Left out, menu keys are allowed and gameplay keys are not, the same
+									// as written here. A box that holds nothing shows three dashes, as the game's boxes do.
+									// KeybindRequired: [Key, SecondKey, Controller] names the boxes that must be set, any of the three in
+									// any order: Key is the first box, SecondKey the second, Controller the controller box. A box it names
+									// must have a default, so that Reset to Defaults never empties it; one named without a default is not
+									// required, with a line in the log. While a box it names is empty and the Keybind is not locked, the
+									// box is outlined in red, and the description pane counts it in red: 1 UNBOUND BUTTON REMAINING, or 2
+									// UNBOUND BUTTONS REMAINING and so on. Leaving the page then first asks, with the game's own Yes and
+									// No, whether to leave and discard the keybind changes: Yes puts every Keybind on the page back to
+									// what it held when the page was opened (a locked one gives that back as it unlocks), and leaves; No
+									// stays on the page. Left out, no box is required, outlined or counted. A word other than these three,
+									// a box named twice or a box the Keybind does not have is ignored, with a line in the log. This one
+									// requires the key and the controller button, whose default is PadY (the controller's Y button), and
+									// Lock Menu Keys above locks it.
+									{	ItemType: [Control]
+										ControlTitle: [Menu Keys Allowed]
+										Section: [keybinds]
+										SettingName: [menuKeybind]
+										SecondarySettingName: [menuKeybindSecond]
+										ControllerSettingName: [menuKeybindPad]
+										ControlType: [Keybind]
+										KeybindAllowMenuKeys: [True]
+										KeybindAllowGameplayKeys: [False]
+										KeybindRequired: [Key, Controller]
+										DefaultValue: [0x76]
+										ControllerDefaultValue: [PadY]
+										MarkAsModified: [True]
+										ControlDependency: [lockMenuKeys = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Lock Menu Keys</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																F7 and the controller's Y button by default, with no secondary key. Takes any key the game does not use in play; keys it uses only in its menus are allowed.
+															]
+									}
+									// A Keybind that allows the game's gameplay keys as well.
+									{	ItemType: [Control]
+										ControlTitle: [Any Key Allowed]
+										Section: [keybinds]
+										SettingName: [anyKeybind]
+										ControlType: [Keybind]
+										KeybindAllowMenuKeys: [True]
+										KeybindAllowGameplayKeys: [True]
+										DefaultValue: [0x77]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																F8 at first. Takes any key, including the keys the game uses in play.
+															]
+									}
+								}
+				}
+				// A page with tabs, as the game's own Controls page has. PageType: [Fullscreen-With-Tabs], written at
+				// the start of the block, makes the Submenu's page a page with tabs; at the top of a menupage it does
+				// the same for the page itself. Q and E, or the bumpers on a controller, move from one tab to the
+				// next, and the bar above the rows shows every tab's title, the tab shown bright. Its Content holds
+				// Tab blocks and nothing else, up to 15; any other block there is skipped, with a line in the log.
+				// A page with tabs always fills the screen. Reset to Defaults on a page with tabs puts back the
+				// rows of every tab.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [TABS]
+					PageType: [Fullscreen-With-Tabs]
+					Content:	{
+									// A Tab is one tab page. TabTitle is the title on its button, drawn as written; a Tab without one
+									// is skipped, with a line in the log saying why. Its rows are the blocks of its own Content, any
+									// block a page holds. BlockId is a key of its own that names a block for TabContentBlock, never
+									// the block's title, so blocks with the same title are still told apart. It may be written on any
+									// block, and on one block of a menupage only: a BlockId written twice has a line in the log, and
+									// TabContentBlock finds the first. MORE TABS takes this tab's rows by it.
+									{	ItemType: [Tab]
+										TabTitle: [LEFT]
+										BlockId: [leftRows]
+										Content:	{
+														// The key level in [left], as Left Level on SETTINGS AND SECTIONS sets it.
+														{	ItemType: [Control]
+															ControlTitle: [Left Level]
+															Section: [left]
+															SettingName: [level]
+															ControlType: [Slider]
+															SliderMinValue: [0]
+															SliderMaxValue: [100]
+															SliderStepSize: [10]
+															DefaultValue: [50]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					The key <b>level</b> in [left], on the LEFT tab. At 0 it locks <b>Right Level</b>.
+																				]
+														}
+													}
+									}
+									// The second tab. A page with tabs opens on its first tab, unless the button that opens it follows
+									// a tab (FollowTabs, below) or its mod has named the tab its pages open on: a mod's plugin calls
+									// the framework's export ModMenuSetOpeningTab(configurationFile, tabTitle), with its
+									// ConfigurationFile as its menupages write it and a TabTitle, and every page with tabs of that
+									// settings file then opens on the tab of that title, or on its first tab where it has none. An
+									// empty tabTitle clears it.
+									{	ItemType: [Tab]
+										TabTitle: [RIGHT]
+										Content:	{
+														// The key level in [right], locked while left.level is 0.
+														{	ItemType: [Control]
+															ControlTitle: [Right Level]
+															Section: [right]
+															SettingName: [level]
+															ControlType: [Slider]
+															SliderMinValue: [0]
+															SliderMaxValue: [100]
+															SliderStepSize: [10]
+															DefaultValue: [50]
+															MarkAsModified: [True]
+															ControlDependency: [left.level > 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Left Level</b> above <b>0</b>.
+																							]
+															ControlDescription:	[
+																					The key <b>level</b> in [right], on the RIGHT tab.
+																				]
+														}
+														// FollowTabs: [True] makes a Submenu or a PageLink whose page has tabs open on the tab with the
+														// same TabTitle as the tab its button stands in, here RIGHT, or on the first tab where it has
+														// none of that title, whatever tab its mod has named. Without it, or with [False], a page with
+														// tabs opens on the tab its mod has named, or on its first tab.
+														{	ItemType: [Submenu]
+															SubmenuTitle: [MORE TABS]
+															PageType: [Fullscreen-With-Tabs]
+															FollowTabs: [True]
+															Content:	{
+																			// TabContentFile and TabContentBlock take a tab's rows from another block: the block whose
+																			// BlockId is TabContentBlock in the menupage TabContentFile names, in Mod Menus. That block is a
+																			// Tab with Content of its own, as here, a Submenu without tabs or a List. TabContentFile may
+																			// name the menupage it is written in, as here, or another, as TABS FROM ANOTHER FILE shows.
+																			{	ItemType: [Tab]
+																				TabTitle: [LEFT]
+																				TabContentFile: [feature_examples.menupage]
+																				TabContentBlock: [leftRows]
+																			}
+																			// A tab of its own rows, the one this page opens on from the RIGHT tab of TABS.
+																			{	ItemType: [Tab]
+																				TabTitle: [RIGHT]
+																				Content:	{
+																								// The key level in [right] once more.
+																								{	ItemType: [Control]
+																									ControlTitle: [Right Level]
+																									Section: [right]
+																									SettingName: [level]
+																									ControlType: [Slider]
+																									SliderMinValue: [0]
+																									SliderMaxValue: [100]
+																									SliderStepSize: [10]
+																									DefaultValue: [50]
+																									MarkAsModified: [True]
+																									ControlDependency: [left.level > 0]
+																									ControlDependencyDescription:	[
+																																		To modify this setting, set <b>Left Level</b> above <b>0</b>.
+																																	]
+																									ControlDescription:	[
+																															The key <b>level</b> in [right]. This page opened on this tab because its button stands on the RIGHT tab of TABS and has FollowTabs.
+																														]
+																								}
+																							}
+																			}
+																		}
+														}
+													}
+									}
+								}
+				}
+				// A page whose tabs take their rows from another menupage, feature_examples_tab_content.menupage,
+				// as a mod with several menupages keeps the rows of each tab in a file of their own. A menupage
+				// that a Tab of another menupage names in its TabContentFile has no button of its own on the MOD
+				// CONFIGURATION list: its rows are drawn only in the tabs that take them.
+				{	ItemType: [Submenu]
+					SubmenuTitle: [TABS FROM ANOTHER FILE]
+					PageType: [Fullscreen-With-Tabs]
+					Content:	{
+									// TabContentFile names the menupage by its file name, here with .menupage, and TabContentBlock
+									// the BlockId of the block there whose rows this tab draws: here a Submenu without tabs, whose
+									// Content gives the rows. A Tab whose TabContentFile or TabContentBlock finds no block is
+									// skipped, with a line in the log saying why.
+									{	ItemType: [Tab]
+										TabTitle: [FIRST]
+										TabContentFile: [feature_examples_tab_content.menupage]
+										TabContentBlock: [firstTabRows]
+									}
+									// The block this tab takes has the same SubmenuTitle as the first one: their BlockIds tell
+									// them apart. TabContentFile may leave out .menupage, and both names are read ignoring case.
+									{	ItemType: [Tab]
+										TabTitle: [SECOND]
+										TabContentFile: [feature_examples_tab_content]
+										TabContentBlock: [secondTabRows]
+									}
+									// A List as the block: the tab draws the List's entries, which keep the List's setting as on
+									// any page.
+									{	ItemType: [Tab]
+										TabTitle: [LIST]
+										TabContentFile: [feature_examples_tab_content.menupage]
+										TabContentBlock: [listTabRows]
+									}
+								}
+				}
+				// Another Heading with small letters, over the PageLink examples.
+				{	ItemType: [Heading]
+					HeadingTitle: [Page Links]
+				}
+				// A PageLink draws a button, labelled with PageTitle, that opens another page. ModPage names
+				// another menupage of the Mod Menus folder by its file name without .menupage. PageType, written
+				// after PageTitle, says how this button opens it: Fullscreen fills the screen, Overlay draws it
+				// centred over this page, which stays drawn beneath it. Each button opens its page the way it
+				// says, so this button and the next open the same page, full-screen and as an overlay. Whether
+				// the page has tabs is said by the PageType at the top of its own menupage; a page with tabs
+				// always fills the screen.
+				{	ItemType: [PageLink]
+					PageTitle: [Overlay Page, Full Screen]
+					PageType: [Fullscreen]
+					ModPage: [feature_examples_overlay]
+				}
+				// The same page opened as an overlay: centred, with no heading and no description pane.
+				{	ItemType: [PageLink]
+					PageTitle: [Overlay Page, As Overlay]
+					PageType: [Overlay]
+					ModPage: [feature_examples_overlay]
+				}
+				// A page of another menupage, opened full-screen. Its own button on the MOD CONFIGURATION list
+				// opens it too.
+				{	ItemType: [PageLink]
+					PageTitle: [No Sections Page]
+					PageType: [Fullscreen]
+					ModPage: [feature_examples_no_sections]
+				}
+				// PageName names any page as the game names it, here the game's own Accessibility page, opened as
+				// an overlay as the Options page opens it. PageTextId labels the button with one of the game's own
+				// texts, by its text id, in place of PageTitle. PageName: [mods/page-feature_examples_overlay]
+				// would name the overlay page above, as ModPage does. This block is written with OpenAs, the
+				// older name of PageType, which is still read and takes Fullscreen and Overlay.
+				{	ItemType: [PageLink]
+					PageTextId: [MENU_ACCESSIBILITY]
+					OpenAs: [Overlay]
+					PageName: [menu/page-options-v3-accessibility-v2]
+				}
+				// PageDataSource names one of the game's own data sources, which decides whether the button is
+				// shown at all. The game's Options page shows this Display button only on PC, through this data
+				// source, and so does this page.
+				{	ItemType: [PageLink]
+					PageTextId: [MENU_DISPLAY]
+					PageType: [Fullscreen]
+					PageName: [page-options-display-pc]
+					PageDataSource: [options-display-pc-button]
+				}
+			}
